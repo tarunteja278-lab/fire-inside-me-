@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fire Inside Me</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101018;
+    color: white;
+    text-align: center;
+}
+
+header {
+    padding: 25px 10px;
+    background: linear-gradient(135deg, #541313, #171020);
+}
+
+header h1 {
+    color: #ff7043;
+    font-size: 32px;
+}
+
+header p {
+    color: #ddd;
+}
+
+.container {
+    max-width: 600px;
+    margin: 25px auto;
+    padding: 20px;
+}
+
+.panel {
+    background: #20202d;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border-radius: 8px;
+    border: none;
+    margin: 12px 0;
+    font-size: 16px;
+}
+
+button {
+    background: #e34b35;
+    color: white;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 8px;
+    margin: 7px;
+    font-size: 15px;
+    cursor: pointer;
+    width: 90%;
+}
+
+button:hover {
+    background: #ff7043;
+}
+
+.choice {
+    background: #39394d;
+}
+
+.choice:hover {
+    background: #57577a;
+}
+
+#game {
+    display: none;
+}
+
+#story {
+    line-height: 1.7;
+    color: #ddd;
+}
+
+#score {
+    color: #ffb74d;
+    font-weight: bold;
+}
+
+footer {
+    padding: 20px;
+    color: #888;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🔥 FIRE INSIDE ME</h1>
+    <p>Your choices. Your story. Your destiny.</p>
+</header>
+
+<div class="container">
+
+    <div class="panel" id="welcome">
+        <h2>Welcome to the Unknown</h2>
+        <p>Enter your name to begin your adventure.</p>
+
+        <input
+            type="text"
+            id="playerName"
+            placeholder="Enter your name"
+        >
+
+        <button onclick="startGame()">
+            START GAME
+        </button>
+    </div>
+
+    <div class="panel" id="game">
+        <h2 id="sceneTitle">The Beginning</h2>
+
+        <p id="story"></p>
+
+        <div id="choices"></div>
+
+        <p>⭐ Score: <span id="score">0</span></p>
+    </div>
+
+</div>
+
+<footer>
+    Fire Inside Me | Interactive Adventure Game
+</footer>
+
+<script>
+
+let player = "";
+let score = 0;
+let scene = 0;
+
+const scenes = [
+
+{
+    title: "The Mysterious Night",
+    story: "You wake up in an unfamiliar room. It is midnight. Suddenly, you hear a strange sound outside the door. What will you do?",
+    choices: [
+        {
+            text: "Open the door",
+            next: 1,
+            points: 10
+        },
+        {
+            text: "Look through the window",
+            next: 2,
+            points: 5
+        }
+    ]
+},
+
+{
+    title: "The Secret Hallway",
+    story: "You enter a dark hallway. You discover an old key lying on the floor. Suddenly, a mysterious light appears.",
+    choices: [
+        {
+            text: "Take the key",
+            next: 3,
+            points: 10
+        },
+        {
+            text: "Follow the light",
+            next: 4,
+            points: 5
+        }
+    ]
+},
+
+{
+    title: "The Hidden Message",
+    story: "You look outside and notice a mysterious message written on the wall. It says: FIND THE TRUTH.",
+    choices: [
+        {
+            text: "Search the garden",
+            next: 3,
+            points: 10
+        },
+        {
+            text: "Return to the room",
+            next: 4,
+            points: 5
+        }
+    ]
+},
+
+{
+    title: "The Secret Room",
+    story: "You discover a secret room containing an old diary. It reveals that someone has been hiding an important secret.",
+    choices: [
+        {
+            text: "Read the diary",
+            next: 5,
+            points: 15
+        },
+        {
+            text: "Search for another clue",
+            next: 4,
+            points: 10
+        }
+    ]
+},
+
+{
+    title: "The Final Clue",
+    story: "You discover a photograph with a hidden message on its back. The mystery is almost solved.",
+    choices: [
+        {
+            text: "Reveal the truth",
+            next: 5,
+            points: 15
+        },
+        {
+            text: "Investigate further",
+            next: 3,
+            points: 5
+        }
+    ]
+},
+
+{
+    title: "Adventure Completed!",
+    story: "Congratulations! You discovered the hidden secret. Your adventure is complete.",
+    choices: []
+}
+
+];
+
+function startGame() {
+
+    player = document.getElementById("playerName").value.trim();
+
+    if (player === "") {
+        alert("Please enter your name!");
+        return;
+    }
+
+    document.getElementById("welcome").style.display = "none";
+    document.getElementById("game").style.display = "block";
+
+    score = 0;
+    scene = 0;
+
+    showScene();
+}
+
+function showScene() {
+
+    const current = scenes[scene];
+
+    document.getElementById("sceneTitle").innerText =
+        current.title;
+
+    document.getElementById("story").innerText =
+        "Welcome " + player + "! " + current.story;
+
+    document.getElementById("score").innerText = score;
+
+    const choices = document.getElementById("choices");
+
+    choices.innerHTML = "";
+
+    if (current.choices.length === 0) {
+
+        choices.innerHTML =
+            "<h3>Final Score: " + score + "</h3>" +
+            "<button onclick='restartGame()'>PLAY AGAIN</button>";
+
+        return;
+    }
+
+    current.choices.forEach(function(choice) {
+
+        const button = document.createElement("button");
+
+        button.innerText = choice.text;
+
+        button.className = "choice";
+
+        button.onclick = function() {
+
+            score += choice.points;
+
+            scene = choice.next;
+
+            showScene();
+        };
+
+        choices.appendChild(button);
+
+    });
+
+}
+
+function restartGame() {
+
+    document.getElementById("game").style.display = "none";
+
+    document.getElementById("welcome").style.display = "block";
+
+}
+
+</script>
+
+</body>
+</html>
