@@ -1,0 +1,181 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #100d18, #241323, #101018);
+    color: white;
+    text-align: center;
+    min-height: 100vh;
+}
+
+/* Header */
+
+header {
+    padding: 30px 15px;
+    background: linear-gradient(135deg, #641414, #210e25);
+    box-shadow: 0 4px 20px rgba(255, 60, 40, 0.2);
+}
+
+header h1 {
+    color: #ff7043;
+    font-size: 34px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 15px #ff4500;
+}
+
+header p {
+    color: #dddddd;
+    font-size: 15px;
+}
+
+/* Main Container */
+
+.container {
+    width: 90%;
+    max-width: 600px;
+    margin: 35px auto;
+    padding: 10px;
+}
+
+/* Game Panels */
+
+.panel {
+    background: rgba(38, 34, 51, 0.95);
+    padding: 30px 22px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    border: 1px solid #573044;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    animation: fadeIn 0.6s ease;
+}
+
+.panel h2 {
+    color: #ff795e;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.panel p {
+    color: #dddddd;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+/* Input */
+
+input {
+    width: 100%;
+    padding: 15px;
+    margin: 15px 0;
+    border: 1px solid #70405b;
+    border-radius: 10px;
+    background: #171421;
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #ff7043;
+    box-shadow: 0 0 10px #ff704355;
+}
+
+/* Buttons */
+
+button {
+    width: 90%;
+    padding: 15px;
+    margin: 10px auto;
+    display: block;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #ff512f, #dd2476);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 18px #ff512f88;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* Story Choices */
+
+.choice {
+    background: #343047;
+    border: 1px solid #705477;
+}
+
+.choice:hover {
+    background: #59406c;
+}
+
+/* Score */
+
+#score {
+    color: #ffc857;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Footer */
+
+footer {
+    padding: 25px;
+    color: #999;
+    font-size: 13px;
+}
+
+/* Animation */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 480px) {
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    .container {
+        width: 95%;
+        margin: 20px auto;
+    }
+
+    .panel {
+        padding: 22px 15px;
+    }
+
+    .panel h2 {
+        font-size: 22px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
